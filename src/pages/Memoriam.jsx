@@ -10,6 +10,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { useLanguage } from "../store/LanguageContextProvider";
 import { translations } from "../data/translations";
+import { photographers } from "../data/photographers";
 
 const sarajevoImages = Object.entries(
   import.meta.glob("../assets/img/actualis/sarajevo/*.jpg", { eager: true, as: "url" })
@@ -28,12 +29,15 @@ function Memoriam() {
   const [isOpenZagreb, setIsOpenZagreb] = useState(false);
   const [fullscreenImages, setFullscreenImages] = useState(null);
   const [fullscreenIndex, setFullscreenIndex] = useState(null);
+  const [fullscreenAuthor, setFullscreenAuthor] = useState(null);
 
   const { language } = useLanguage();
   const galleryLabel = translations[language].galleryLabel;
+  const photosBy = translations[language].photosBy;
   const memoriamLabels = translations[language].memoriam;
 
-  const openFullscreen = (images, i) => {
+  const openFullscreen = (images, i, author) => {
+    setFullscreenAuthor(author);
     setFullscreenImages(images);
     setFullscreenIndex(i);
   };
@@ -128,7 +132,8 @@ function Memoriam() {
 
       {/* Modal Sarajevo */}
       <Modal isOpen={isOpenSarajevo} onClose={() => setIsOpenSarajevo(false)}>
-        <h2 className="text-2xl font-semibold mb-4 text-center">{ memoriamLabels.sarajevo }</h2>
+        <h2 className="text-2xl font-semibold mb-1 text-center">{ memoriamLabels.sarajevo }</h2>
+        <p className="text-sm text-white/70 mb-4 text-center">{photosBy}: {photographers.sarajevo}</p>
         <div className="max-h-[60vh] overflow-y-auto pr-2">
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {sarajevoImages.map((src, idx) => (
@@ -136,7 +141,7 @@ function Memoriam() {
                 key={idx}
                 src={src}
                 alt={`Sarajevo ${idx + 1}`}
-                onClick={() => openFullscreen(sarajevoImages, idx)}
+                onClick={() => openFullscreen(sarajevoImages, idx, photographers.sarajevo)}
                 className="cursor-pointer w-full h-40 object-cover rounded-lg shadow-sm hover:scale-105 transition-transform duration-200"
               />
             ))}
@@ -146,7 +151,8 @@ function Memoriam() {
 
       {/* Modal Zagreb */}
       <Modal isOpen={isOpenZagreb} onClose={() => setIsOpenZagreb(false)}>
-        <h2 className="text-2xl font-semibold mb-4 text-center">{ memoriamLabels.zagreb }</h2>
+        <h2 className="text-2xl font-semibold mb-1 text-center">{ memoriamLabels.zagreb }</h2>
+        <p className="text-sm text-white/70 mb-4 text-center">{photosBy}: {photographers.zagreb}</p>
         <div className="max-h-[60vh] overflow-y-auto pr-2">
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {zagrebImages.map((src, idx) => (
@@ -154,7 +160,7 @@ function Memoriam() {
                 key={idx}
                 src={src}
                 alt={`Zagreb ${idx + 1}`}
-                onClick={() => openFullscreen(zagrebImages, idx)}
+                onClick={() => openFullscreen(zagrebImages, idx, photographers.zagreb)}
                 className="cursor-pointer w-full h-40 object-cover rounded-lg shadow-sm hover:scale-105 transition-transform duration-200"
               />
             ))}
@@ -191,6 +197,9 @@ function Memoriam() {
           >
             <FontAwesomeIcon icon={faChevronRight} />
           </button>
+          <p className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/50 text-white/80 text-sm px-3 py-1 rounded">
+            {photosBy}: {fullscreenAuthor}
+          </p>
         </div>
       )}
 

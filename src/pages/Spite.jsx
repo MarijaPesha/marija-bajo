@@ -10,26 +10,35 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { useLanguage } from "../store/LanguageContextProvider";
 import { translations } from "../data/translations";
+import { photographers } from "../data/photographers";
+import noviTravnikCover from "../assets/img/novi-travnik/DSC_1418.jpg";
 
-const images = Object.entries(
+const sortedUrls = (files) =>
+  Object.entries(files)
+    .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+    .map(([, url]) => url);
+
+const travnikImages = sortedUrls(
   import.meta.glob("../assets/img/travnik/*.jpg", { eager: true, as: "url" })
-)
-  .sort(([a], [b]) => {
-    const numA = parseInt(a.match(/\/(\d+)\s/)[1], 10);
-    const numB = parseInt(b.match(/\/(\d+)\s/)[1], 10);
-    return numA - numB;
-  })
-  .map(([, url]) => url);
+);
+const noviTravnikImages = sortedUrls(
+  import.meta.glob("../assets/img/novi-travnik/*.jpg", { eager: true, as: "url" })
+);
+
+// "id" je ključ za tekst (translations.spite) i autora (photographers)
+const albums = [
+  { id: "travnik", images: travnikImages, cover: travnikImages[0] },
+  { id: "noviTravnik", images: noviTravnikImages, cover: noviTravnikCover },
+];
 
 function Spite() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [openAlbum, setOpenAlbum] = useState(null);
   const [fullscreenIndex, setFullscreenIndex] = useState(null);
   const { language } = useLanguage();
-  const spite = translations[language].spite;
-  const galleryLabel = translations[language].galleryLabel;
+  const { spite, galleryLabel, photosBy } = translations[language];
+  const images = openAlbum?.images ?? [];
 
-  const openGallery = () => setIsOpen(true);
-  const closeGallery = () => setIsOpen(false);
+  const closeGallery = () => setOpenAlbum(null);
   const openFullscreen = (i) => setFullscreenIndex(i);
   const closeFullscreen = () => setFullscreenIndex(null);
 
@@ -64,30 +73,39 @@ function Spite() {
         </div>
       </div>
 
-      {/* Galerija thumbnail */}
-      <div className="h-1/2 flex items-center justify-center p-4">
-        <div className="relative w-1/3 cursor-pointer" onClick={openGallery}>
-          <img
-            src={images[0]}
-            alt="Klikni za galeriju"
-            className="w-full rounded-lg shadow-md object-cover"
-          />
-          <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <div className="bg-black bg-opacity-30 backdrop-blur-sm text-center px-4 py-2 rounded">
-              <p className="text-white/60 uppercase tracking-widest text-2xl mb-1 font-light">
-                {galleryLabel}
-              </p>
-              <p className="text-white text-2xl font-semibold hover:text-red-900 transition duration-300 ease-in-out">
-                {spite}
-              </p>
+      {/* Galerije thumbnail */}
+      <div className="h-1/2 flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 p-4">
+        {albums.map((album) => (
+          <div
+            key={album.id}
+            className="relative w-full flex-1 min-h-0 md:w-1/3 md:flex-none cursor-pointer"
+            onClick={() => setOpenAlbum(album)}
+          >
+            <img
+              src={album.cover}
+              alt={spite[album.id]}
+              className="w-full h-full md:h-auto rounded-lg shadow-md object-cover"
+            />
+            <div className="absolute inset-0 flex flex-col items-center justify-center">
+              <div className="bg-black bg-opacity-30 backdrop-blur-sm text-center px-4 py-2 rounded">
+                <p className="text-white/60 uppercase tracking-widest text-base md:text-2xl mb-1 font-light">
+                  {galleryLabel}
+                </p>
+                <p className="text-white text-base md:text-2xl font-semibold hover:text-red-900 transition duration-300 ease-in-out">
+                  {spite[album.id]}
+                </p>
+              </div>
             </div>
           </div>
-        </div>
+        ))}
       </div>
 
       {/* Modal galerija */}
-      <Modal isOpen={isOpen} onClose={closeGallery}>
-        <h2 className="text-2xl font-semibold mb-4 text-center">{spite}</h2>
+      <Modal isOpen={openAlbum !== null} onClose={closeGallery}>
+        <h2 className="text-2xl font-semibold mb-1 text-center">{spite[openAlbum?.id]}</h2>
+        <p className="text-sm text-white/70 mb-4 text-center">
+          {photosBy}: {photographers[openAlbum?.id]}
+        </p>
         <div className="max-h-[60vh] overflow-y-auto pr-2">
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {images.map((src, idx) => (
@@ -132,6 +150,9 @@ function Spite() {
           >
             <FontAwesomeIcon icon={faChevronRight} />
           </button>
+          <p className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/50 text-white/80 text-sm px-3 py-1 rounded">
+            {photosBy}: {photographers[openAlbum?.id]}
+          </p>
         </div>
       )}
 

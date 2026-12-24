@@ -26,8 +26,12 @@ export const translations = {
       emailPlaceholder: "Your Email Address",
       messagePlaceholder: "Message",
     },
-    spite: "Travnik, Bosnia and Herzegovina, on 7th September 2024",
+    spite: {
+      travnik: "Travnik, Bosnia and Herzegovina, on 7th September 2024",
+      noviTravnik: "Novi Travnik, Bosnia and Herzegovina, 8th April, 2026",
+    },
     galleryLabel: "Photo Gallery",
+    photosBy: "Photos",
     memoriam: {
       sarajevo: "Sarajevo, Bosnia and Herzegovina, 5th July, 2025",
       zagreb: "Zagreb, Croatia, 20th October, 2025",
@@ -61,8 +65,12 @@ export const translations = {
       emailPlaceholder: "Vaša Email Adresa",
       messagePlaceholder: "Poruka",
     },
-    spite: "Premijera u Travniku, BiH, 7.9.2024.",
+    spite: {
+      travnik: "Premijera u Travniku, BiH, 7.9.2024.",
+      noviTravnik: "Novi Travnik, Bosna i Hercegovina, 8.4.2026.",
+    },
     galleryLabel: "Foto Galerija",
+    photosBy: "Fotografije",
     memoriam: {
       sarajevo: "Sarajevo, Bosna i Hercegovina, 5.7.2025.",
       zagreb: "Zagreb, Hrvatska, 20.10.2025.",
