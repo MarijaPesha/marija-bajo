@@ -74,25 +74,28 @@ function Spite() {
       </div>
 
       {/* Galerije thumbnail */}
-      <div className="h-1/2 flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 p-4">
+      <div className="h-1/2 flex flex-col lg:flex-row items-center justify-center gap-4 lg:gap-8 p-4">
         {albums.map((album) => (
           <div
             key={album.id}
-            className="relative w-full flex-1 min-h-0 md:w-1/3 md:flex-none cursor-pointer"
+            className="relative w-full flex-1 min-h-0 lg:w-1/3 lg:flex-none cursor-pointer"
             onClick={() => setOpenAlbum(album)}
           >
             <img
               src={album.cover}
               alt={spite[album.id]}
-              className="w-full h-full md:h-auto rounded-lg shadow-md object-cover"
+              className="w-full h-full lg:h-auto rounded-lg shadow-md object-cover"
             />
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <div className="bg-black bg-opacity-30 backdrop-blur-sm text-center px-4 py-2 rounded">
-                <p className="text-white/60 uppercase tracking-widest text-base md:text-2xl mb-1 font-light">
+                <p className="text-white/60 uppercase tracking-widest text-base lg:text-2xl mb-1 font-light">
                   {galleryLabel}
                 </p>
-                <p className="text-white text-base md:text-2xl font-semibold hover:text-red-900 transition duration-300 ease-in-out">
+                <p className="text-white text-base lg:text-2xl font-semibold hover:text-red-900 transition duration-300 ease-in-out">
                   {spite[album.id]}
+                </p>
+                <p className="text-white/80 text-xs lg:text-sm mt-1">
+                  {photosBy}: {photographers[album.id]}
                 </p>
               </div>
             </div>
@@ -150,7 +153,7 @@ function Spite() {
           >
             <FontAwesomeIcon icon={faChevronRight} />
           </button>
-          <p className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/50 text-white/80 text-sm px-3 py-1 rounded">
+          <p className="absolute bottom-4 whitespace-nowrap left-1/2 -translate-x-1/2 bg-black/50 text-white/80 text-sm px-3 py-1 rounded">
             {photosBy}: {photographers[openAlbum?.id]}
           </p>
         </div>

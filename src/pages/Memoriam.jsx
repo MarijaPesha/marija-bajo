@@ -78,26 +78,29 @@ function Memoriam() {
       </div>
 
       {/* Dvije galerije thumbnail */}
-      <div className="h-1/2 flex items-center justify-center gap-8 p-4">
+      <div className="h-1/2 flex flex-col lg:flex-row items-center justify-center gap-4 lg:gap-8 p-4">
 
         {/* Sarajevo */}
         {sarajevoImages.length > 0 && (
           <div
-            className="relative w-1/3 cursor-pointer"
+            className="relative w-full flex-1 min-h-0 lg:w-1/3 lg:flex-none cursor-pointer"
             onClick={() => setIsOpenSarajevo(true)}
           >
             <img
               src={sarajevoImages[0]}
               alt="Sarajevo galerija"
-              className="w-full rounded-lg shadow-md object-cover"
+              className="w-full h-full lg:h-auto rounded-lg shadow-md object-cover"
             />
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <div className="bg-black bg-opacity-30 backdrop-blur-sm text-center px-4 py-2 rounded">
-                <p className="text-white/60 uppercase tracking-widest text-2xl mb-1 font-light">
+                <p className="text-white/60 uppercase tracking-widest text-base lg:text-2xl mb-1 font-light">
                   {galleryLabel}
                 </p>
-                <p className="text-white text-2xl font-semibold hover:text-red-900 transition duration-300 ease-in-out">
+                <p className="text-white text-base lg:text-2xl font-semibold hover:text-red-900 transition duration-300 ease-in-out">
                   {memoriamLabels.sarajevo}
+                </p>
+                <p className="text-white/80 text-xs lg:text-sm mt-1">
+                  {photosBy}: {photographers.sarajevo}
                 </p>
               </div>
             </div>
@@ -107,21 +110,24 @@ function Memoriam() {
         {/* Zagreb */}
         {zagrebImages.length > 0 && (
           <div
-            className="relative w-1/3 cursor-pointer"
+            className="relative w-full flex-1 min-h-0 lg:w-1/3 lg:flex-none cursor-pointer"
             onClick={() => setIsOpenZagreb(true)}
           >
             <img
               src={zagrebImages[0]}
               alt="Zagreb galerija"
-              className="w-full rounded-lg shadow-md object-cover"
+              className="w-full h-full lg:h-auto rounded-lg shadow-md object-cover"
             />
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <div className="bg-black bg-opacity-30 backdrop-blur-sm text-center px-4 py-2 rounded">
-                <p className="text-white/60 uppercase tracking-widest text-2xl mb-1 font-light">
+                <p className="text-white/60 uppercase tracking-widest text-base lg:text-2xl mb-1 font-light">
                   {galleryLabel}
                 </p>
-                <p className="text-white text-2xl font-semibold hover:text-red-900 transition duration-300 ease-in-out">
+                <p className="text-white text-base lg:text-2xl font-semibold hover:text-red-900 transition duration-300 ease-in-out">
                   {memoriamLabels.zagreb}
+                </p>
+                <p className="text-white/80 text-xs lg:text-sm mt-1">
+                  {photosBy}: {photographers.zagreb}
                 </p>
               </div>
             </div>
@@ -197,7 +203,7 @@ function Memoriam() {
           >
             <FontAwesomeIcon icon={faChevronRight} />
           </button>
-          <p className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/50 text-white/80 text-sm px-3 py-1 rounded">
+          <p className="absolute bottom-4 whitespace-nowrap left-1/2 -translate-x-1/2 bg-black/50 text-white/80 text-sm px-3 py-1 rounded">
             {photosBy}: {fullscreenAuthor}
           </p>
         </div>
